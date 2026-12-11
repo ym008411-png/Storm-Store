@@ -325,6 +325,9 @@
     .remove-item:hover { border-color: #ff7189; color: #ff9aab; }
     .cart-total { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 850; }
     .cart-total strong { color: var(--cyan); }
+    .whatsapp-buy { display: inline-flex; margin-top: 16px; padding: 11px 16px; border: 0; border-radius: 9px; background: #25d366; color: #071017; cursor: pointer; font-size: 12px; font-weight: 900; text-decoration: none; }
+    .whatsapp-buy:hover { filter: brightness(1.08); }
+    .whatsapp-buy[hidden] { display: none; }
 
     footer {
       padding: 22px 0 30px;
@@ -480,6 +483,7 @@
         <p class="cart-empty" id="cart-empty">Your cart is empty. Choose a product option to add it here.</p>
         <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
         <div class="cart-total" id="cart-total" hidden><span>Total</span><strong id="cart-total-value">0 EGP</strong></div>
+        <a class="whatsapp-buy" id="whatsapp-buy" href="https://wa.me/201030455490" target="_blank" rel="noopener noreferrer" hidden>Buy on WhatsApp</a>
       </div>
     </section>
   </main>
@@ -497,6 +501,7 @@
     const cartEmpty = document.getElementById("cart-empty");
     const cartTotal = document.getElementById("cart-total");
     const cartTotalValue = document.getElementById("cart-total-value");
+    const whatsappBuy = document.getElementById("whatsapp-buy");
     const cart = [];
 
     document.querySelectorAll(".art-image").forEach((image) => {
@@ -534,7 +539,14 @@
       cartLink.setAttribute("aria-label", `Go to cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
       cartEmpty.hidden = cart.length > 0;
       cartTotal.hidden = cart.length === 0;
+      whatsappBuy.hidden = cart.length === 0;
       cartTotalValue.textContent = `${total} EGP`;
+      const orderMessage = [
+        "Hello, I'd like to place an order:",
+        ...cart.map((item) => `${item.name} — ${item.variant} × ${item.quantity}: ${item.price * item.quantity} EGP`),
+        `Total: ${total} EGP`,
+      ].join("\n");
+      whatsappBuy.href = `https://wa.me/201030455490?text=${encodeURIComponent(orderMessage)}`;
 
       cart.forEach((item, index) => {
         const row = document.createElement("li");
