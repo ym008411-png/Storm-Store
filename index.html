@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b14">
+  <meta name="theme-color" content="#0b090b">
   <title>Storm Store — Level up your next game</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090b14;
-      --panel: #111522;
-      --muted: #9ba3b8;
-      --text: #f5f7ff;
-      --purple: #a78bfa;
-      --cyan: #54e7ff;
-      --line: rgba(255, 255, 255, .09);
+      --bg: #090809;
+      --panel: #151014;
+      --panel-strong: #1c1116;
+      --muted: #aaa1a5;
+      --text: #fff8f8;
+      --red: #2f7bff;
+      --red-soft: #83b9ff;
+      --line: rgba(58, 126, 255, .18);
     }
 
     * { box-sizing: border-box; }
@@ -22,10 +23,7 @@
     body {
       margin: 0;
       min-width: 320px;
-      background:
-        radial-gradient(ellipse at 82% 4%, rgba(107, 69, 218, .18), transparent 34rem),
-        radial-gradient(ellipse at 8% 35%, rgba(42, 171, 209, .09), transparent 30rem),
-        var(--bg);
+      background: radial-gradient(ellipse at 50% 35%, rgba(18, 45, 95, .16), transparent 44rem), var(--bg);
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -33,56 +31,63 @@
     button, input { font: inherit; }
     button { color: inherit; }
 
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .wrap { width: min(1270px, calc(100% - 48px)); margin: 0 auto; }
 
     .topbar {
-      height: 76px;
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 30px;
+      min-height: 76px;
       align-items: center;
-      justify-content: space-between;
       border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       color: var(--text);
       text-decoration: none;
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: -.8px;
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: -1px;
     }
 
     .brand-mark {
       display: grid;
       place-items: center;
-      width: 35px;
-      height: 35px;
-      border-radius: 11px;
-      background: linear-gradient(140deg, var(--cyan), var(--purple) 72%);
-      color: #080a12;
-      box-shadow: 0 0 25px rgba(84, 231, 255, .24);
-      font-size: 20px;
+      width: 39px;
+      height: 39px;
+      border: 1px solid rgba(58, 126, 255, .58);
+      border-radius: 13px;
+      background: linear-gradient(140deg, #5293ff, #153d91);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(58, 126, 255, .23);
+      font-size: 23px;
     }
 
-    .brand span:last-child em { color: var(--cyan); font-style: normal; }
+    .brand span:last-child em { color: var(--red); font-style: normal; }
+
+    .main-nav { display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 32px); }
+    .main-nav a { color: #d3cbd0; font-size: 12px; font-weight: 750; text-decoration: none; transition: color .18s ease; }
+    .main-nav a:hover { color: var(--red-soft); }
 
     .cart {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255,255,255,.04);
-      font-size: 13px;
+      padding: 9px 12px;
+      border: 1px solid rgba(58, 126, 255, .32);
+      border-radius: 11px;
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      font-size: 12px;
       font-weight: 750;
       text-decoration: none;
       transition: border-color .2s ease, background .2s ease;
     }
 
-    .cart:hover { border-color: rgba(84,231,255,.55); background: rgba(84,231,255,.08); }
+    .cart:hover { border-color: var(--red); background: rgba(58,126,255,.09); }
 
     .cart-count {
       display: grid;
@@ -90,44 +95,56 @@
       width: 21px;
       height: 21px;
       border-radius: 50%;
-      background: var(--cyan);
-      color: #071017;
+      background: var(--red);
+      color: white;
       font-size: 11px;
       font-weight: 900;
     }
 
     .hero {
       position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
+      align-items: center;
+      gap: 38px;
       overflow: hidden;
-      padding: 76px 0 64px;
+      min-height: 250px;
+      margin-top: 26px;
+      padding: 38px 42px;
+      border: 1px solid rgba(58, 126, 255, .48);
+      border-radius: 23px;
+      background: linear-gradient(105deg, rgba(12, 36, 86, .96), rgba(12, 18, 38, .97) 60%, rgba(14, 43, 102, .92));
+      box-shadow: 0 16px 55px rgba(0,0,0,.2), inset 0 0 50px rgba(58,126,255,.045);
     }
 
     .hero::after {
-      content: "✦";
+      content: "ϟ";
       position: absolute;
-      right: 7%;
-      top: 10px;
-      color: rgba(167, 139, 250, .13);
-      font-size: clamp(150px, 30vw, 330px);
+      right: 30%;
+      top: -50px;
+      color: rgba(77, 146, 255, .08);
+      font-size: clamp(210px, 29vw, 360px);
       line-height: 1;
       pointer-events: none;
-      transform: rotate(-12deg);
+      transform: rotate(12deg);
     }
+
+    .hero-copy, .hero-aside { position: relative; z-index: 1; }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--cyan);
-      font-size: 11px;
+      color: var(--red-soft);
+      font-size: 10px;
       font-weight: 850;
-      letter-spacing: 2px;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
     }
 
     .eyebrow::before {
       content: "";
-      width: 18px;
+      width: 16px;
       height: 2px;
       background: currentColor;
       box-shadow: 0 0 10px currentColor;
@@ -136,77 +153,90 @@
     h1 {
       position: relative;
       z-index: 1;
-      max-width: 720px;
-      margin: 18px 0 16px;
-      font-size: clamp(45px, 8vw, 88px);
-      line-height: .96;
-      letter-spacing: -5px;
+      max-width: 650px;
+      margin: 15px 0 12px;
+      font-size: clamp(38px, 5.3vw, 66px);
+      line-height: 1;
+      letter-spacing: -3.8px;
     }
 
     h1 span {
       color: transparent;
-      background: linear-gradient(100deg, #fff 5%, var(--cyan) 45%, var(--purple) 90%);
+      background: linear-gradient(100deg, #fff 5%, #9fcaff 50%, var(--red) 90%);
       background-clip: text;
       -webkit-background-clip: text;
     }
 
     .hero p {
-      max-width: 490px;
+      max-width: 530px;
       margin: 0;
       color: var(--muted);
-      font-size: 16px;
-      line-height: 1.7;
+      font-size: 14px;
+      line-height: 1.75;
     }
 
-    .catalog { padding: 12px 0 80px; }
+    .hero-link { display: inline-flex; margin-top: 21px; padding: 11px 16px; border-radius: 9px; background: var(--red); color: white; font-size: 12px; font-weight: 850; text-decoration: none; box-shadow: 0 8px 22px rgba(58,126,255,.2); }
+    .hero-link:hover { background: #165ed8; }
+    .hero-aside { justify-self: end; width: min(100%, 340px); padding: 22px; border: 1px solid rgba(255, 113, 132, .25); border-radius: 17px; background: rgba(8, 7, 9, .45); }
+    .hero-aside strong { display: block; font-size: 19px; letter-spacing: -.6px; }
+    .hero-aside p { margin: 8px 0 15px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .payment-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .payment-tags span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; color: #e8dfe3; font-size: 9px; font-weight: 800; letter-spacing: .4px; }
+
+    .catalog { padding: 54px 0 68px; }
 
     .catalog-head {
       display: flex;
-      align-items: end;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
-      margin-bottom: 25px;
+      margin-bottom: 17px;
     }
 
-    h2 { margin: 8px 0 0; font-size: 25px; letter-spacing: -.8px; }
+    h2 { margin: 7px 0 0; font-size: 28px; letter-spacing: -1px; }
 
     .search {
-      width: min(270px, 100%);
-      padding: 11px 14px;
-      border: 1px solid var(--line);
+      width: min(390px, 100%);
+      padding: 12px 15px;
+      border: 1px solid rgba(58, 126, 255, .25);
       border-radius: 10px;
       outline: none;
-      background: rgba(255,255,255,.04);
+      background: #100d10;
       color: var(--text);
+      font-size: 12px;
     }
 
-    .search:focus { border-color: rgba(84,231,255,.65); box-shadow: 0 0 0 3px rgba(84,231,255,.1); }
+    .search:focus { border-color: rgba(58,126,255,.72); box-shadow: 0 0 0 3px rgba(58,126,255,.1); }
     .search::placeholder { color: #777f94; }
+
+    .category-bar { display: flex; gap: 9px; overflow-x: auto; margin: 0 0 25px; padding: 3px 1px 9px; scrollbar-width: thin; scrollbar-color: #5e2734 transparent; }
+    .category-filter { flex: 0 0 auto; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.025); color: #d6ccd1; cursor: pointer; font-size: 11px; font-weight: 750; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+    .category-filter:hover, .category-filter[aria-pressed="true"] { border-color: rgba(58,126,255,.65); background: rgba(58,126,255,.12); color: white; }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 17px;
+      gap: 19px;
     }
 
     .card {
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      background: linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.015) 55%), var(--panel);
+      border-radius: 15px;
+      background: linear-gradient(150deg, rgba(255,255,255,.03), transparent 55%), var(--panel);
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(84,231,255,.35);
-      box-shadow: 0 14px 34px rgba(0,0,0,.24);
+      transform: translateY(-3px);
+      border-color: rgba(82, 147, 255, .46);
+      box-shadow: 0 15px 34px rgba(0,0,0,.29), 0 0 20px rgba(58,126,255,.06);
     }
 
     .art {
       position: relative;
       display: grid;
-      min-height: 164px;
+      min-height: 190px;
       place-items: center;
       overflow: hidden;
       background:
@@ -255,7 +285,7 @@
       padding: 6px 9px;
       border: 1px solid rgba(255,255,255,.15);
       border-radius: 999px;
-      background: rgba(9,11,20,.48);
+      background: rgba(9, 7, 9, .65);
       color: #f3f5ff;
       font-size: 9px;
       font-weight: 850;
@@ -264,9 +294,9 @@
       backdrop-filter: blur(8px);
     }
 
-    .card-body { padding: 16px; }
-    .card h3 { margin: 0 0 7px; font-size: 16px; letter-spacing: -.3px; }
-    .card p { min-height: 37px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .card-body { padding: 17px; }
+    .card h3 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.35px; }
+    .card p { min-height: 37px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 
     .card-bottom {
       display: flex;
@@ -284,35 +314,35 @@
       width: 100%;
       min-width: 0;
       padding: 10px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(58, 126, 255, .25);
       border-radius: 9px;
       outline: none;
-      background: #171c2b;
+      background: #171115;
       color: var(--text);
       font-size: 12px;
     }
 
-    .variant-select:focus { border-color: rgba(84,231,255,.65); box-shadow: 0 0 0 3px rgba(84,231,255,.1); }
-    .variant-select option { background: #171c2b; color: var(--text); }
+    .variant-select:focus { border-color: rgba(58,126,255,.72); box-shadow: 0 0 0 3px rgba(58,126,255,.1); }
+    .variant-select option { background: #171115; color: var(--text); }
 
     .add {
       padding: 9px 12px;
       border: 0;
       border-radius: 9px;
-      background: linear-gradient(100deg, var(--cyan), #8db9ff);
-      color: #071017;
+      background: var(--red);
+      color: #fff;
       cursor: pointer;
       font-size: 11px;
       font-weight: 900;
       transition: filter .2s ease, transform .2s ease;
     }
 
-    .add:hover { filter: brightness(1.12); transform: scale(1.03); }
-    .selection-error { margin: 0; color: #ff9aab; font-size: 11px; }
+    .add:hover { background: #165ed8; transform: translateY(-1px); }
+    .selection-error { margin: 0; color: #b3d5ff; font-size: 11px; }
     .empty { grid-column: 1 / -1; padding: 32px; color: var(--muted); text-align: center; }
 
     .cart-section { padding: 0 0 72px; scroll-margin-top: 24px; }
-    .cart-panel { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .cart-panel { padding: 23px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
     .cart-panel h2 { margin: 0; }
     .cart-empty { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
     .cart-items { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
@@ -320,14 +350,11 @@
     .cart-item-info { display: grid; gap: 4px; font-size: 12px; }
     .cart-item-info span { color: var(--muted); }
     .cart-item-side { display: flex; align-items: center; gap: 12px; }
-    .cart-item-price { color: var(--cyan); font-size: 12px; font-weight: 850; white-space: nowrap; }
+    .cart-item-price { color: var(--red-soft); font-size: 12px; font-weight: 850; white-space: nowrap; }
     .remove-item { padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font-size: 10px; }
-    .remove-item:hover { border-color: #ff7189; color: #ff9aab; }
+    .remove-item:hover { border-color: #8ac4ff; color: #b3d5ff; }
     .cart-total { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 850; }
-    .cart-total strong { color: var(--cyan); }
-    .whatsapp-buy { display: inline-flex; margin-top: 16px; padding: 11px 16px; border: 0; border-radius: 9px; background: #25d366; color: #071017; cursor: pointer; font-size: 12px; font-weight: 900; text-decoration: none; }
-    .whatsapp-buy:hover { filter: brightness(1.08); }
-    .whatsapp-buy[hidden] { display: none; }
+    .cart-total strong { color: var(--red-soft); }
 
     footer {
       padding: 22px 0 30px;
@@ -337,20 +364,46 @@
       text-align: center;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
+      .topbar { grid-template-columns: auto 1fr auto; gap: 18px; }
+      .main-nav { gap: 15px; }
+      .main-nav a { font-size: 11px; }
+      .hero { gap: 22px; padding: 32px; }
+      .hero-aside { width: 100%; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero { padding: 61px 0 51px; }
-      h1 { letter-spacing: -3px; }
     }
 
-    @media (max-width: 500px) {
-      .wrap { width: min(100% - 28px, 1120px); }
-      .topbar { height: 66px; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 30px, 1270px); }
+      .topbar { grid-template-columns: 1fr auto; min-height: 68px; gap: 10px; }
+      .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; overflow-x: auto; padding: 0 0 13px; }
+      .main-nav a { flex: 0 0 auto; }
+      .hero { grid-template-columns: 1fr; gap: 21px; min-height: 0; margin-top: 18px; padding: 27px 23px; }
+      .hero::after { right: 3%; top: 10%; font-size: 220px; }
+      h1 { font-size: clamp(39px, 10vw, 58px); letter-spacing: -2.7px; }
+      .hero-aside { justify-self: stretch; }
+      .catalog { padding-top: 40px; }
       .catalog-head { align-items: stretch; flex-direction: column; }
       .search { width: 100%; }
       .grid { grid-template-columns: 1fr; }
-      .art { min-height: 150px; }
+      .art { min-height: 190px; }
       .card p { min-height: 0; }
+      .cart-item { align-items: flex-start; }
+      .cart-item-side { align-items: flex-end; flex-direction: column; gap: 7px; }
+    }
+
+    @media (min-width: 681px) and (max-width: 760px) {
+      .topbar { grid-template-columns: auto 1fr auto; }
+      .main-nav { grid-column: 1 / -1; grid-row: 2; padding-bottom: 12px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-aside { justify-self: start; max-width: none; }
+    }
+
+    @media (max-width: 390px) {
+      .brand { font-size: 16px; }
+      .cart { gap: 6px; padding: 8px 9px; }
+      .hero { padding: 23px 18px; }
+      .payment-tags span { font-size: 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -364,8 +417,14 @@
       <span class="brand-mark" aria-hidden="true">ϟ</span>
       <span>STORM <em>STORE</em></span>
     </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#catalog" data-nav-filter="all">All products</a>
+      <a href="#catalog" data-nav-filter="games">Games</a>
+      <a href="#catalog" data-nav-filter="memberships">Memberships</a>
+      <a href="#catalog" data-nav-filter="coming-soon">Coming soon</a>
+    </nav>
     <a class="cart" href="#cart" aria-label="Go to cart, 0 items">
-      <span aria-hidden="true">🛒</span>
+      <span aria-hidden="true">♧</span>
       <span>Cart</span>
       <span class="cart-count" id="cart-count">0</span>
     </a>
@@ -373,78 +432,95 @@
 
   <main>
     <section class="wrap hero">
-      <div class="eyebrow">Your next level starts here</div>
-      <h1>Power up.<br><span>Play bigger.</span></h1>
-      <p>Find your next favorite game, subscription, or adventure. Pick your next drop at Storm Store.</p>
+      <div class="hero-copy">
+        <div class="eyebrow">Your next level starts here</div>
+        <h1>Games worth<br><span>getting excited for.</span></h1>
+        <p>Discover games and memberships, choose the edition that suits you, and build your next great gaming moment.</p>
+        <a class="hero-link" href="#catalog">Explore the collection <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="hero-aside" aria-label="Shopping information">
+        <div class="eyebrow">The Storm Store edit</div>
+        <strong>Find your next favorite.</strong>
+        <p>Browse hand-picked games and PlayStation memberships, with options and prices shown up front.</p>
+        <div class="payment-tags" aria-label="Available product types">
+          <span>PLAYSTATION</span><span>GAMES</span><span>MEMBERSHIPS</span>
+        </div>
+      </aside>
     </section>
 
-    <section class="wrap catalog" aria-labelledby="catalog-title">
+    <section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog-head">
         <div>
           <div class="eyebrow">The collection</div>
-          <h2 id="catalog-title">Featured drops</h2>
+          <h2 id="catalog-title">All offers and products</h2>
         </div>
         <label>
           <span class="sr-only" hidden>Search products</span>
-          <input class="search" id="search" type="search" placeholder="Search the store..." aria-label="Search products">
+          <input class="search" id="search" type="search" placeholder="Search games and memberships..." aria-label="Search products">
         </label>
       </div>
+      <div class="category-bar" role="group" aria-label="Filter products by category">
+        <button class="category-filter" type="button" data-filter="all" aria-pressed="true">All products</button>
+        <button class="category-filter" type="button" data-filter="games" aria-pressed="false">Games</button>
+        <button class="category-filter" type="button" data-filter="memberships" aria-pressed="false">Memberships</button>
+        <button class="category-filter" type="button" data-filter="coming-soon" aria-pressed="false">Coming soon</button>
+      </div>
       <div class="grid" id="product-grid">
-        <article class="card" data-name="Fortnite Crew">
+        <article class="card" data-name="Fortnite Crew" data-category="memberships">
           <div class="art" style="--tone-a:#2b204f;--tone-b:#171c3a;--glow:rgba(167,139,250,.55)">
-            <img class="art-image" src="data:image/jpeg;base64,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" alt="Official Fortnite Crew character artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/fortnite-hero.webp" alt="Official Fortnite Crew character artwork" loading="lazy" decoding="async">
             <span class="tag">Membership</span><span class="art-icon" aria-hidden="true">FN</span>
           </div>
           <div class="card-body">
             <h3>Fortnite Crew</h3>
             <p>Monthly membership packed with in-game perks and fresh style.</p>
-            <div class="variant-picker"><label for="variant-fortnite">Choose an option</label><select class="variant-select" id="variant-fortnite"><option value="">Select an option</option><option value="250">Fortnite Crew — 250 EGP</option></select></div>
+            <div class="variant-picker"><label for="variant-fortnite">Choose an option</label><select class="variant-select" id="variant-fortnite"><option value="">Select an option</option><option value="350">Fortnite Crew — 350 EGP</option></select></div>
             <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
           </div>
         </article>
 
-        <article class="card" data-name="A Way Out">
+        <article class="card" data-name="A Way Out" data-category="games">
           <div class="art" style="--tone-a:#4a392d;--tone-b:#1b2634;--glow:rgba(255,173,104,.4)">
-            <img class="art-image" src="data:image/webp;base64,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" alt="Official A Way Out artwork featuring Leo and Vincent" loading="lazy" decoding="async">
+            <img class="art-image" src="images/a-way-out.png" alt="Official A Way Out artwork featuring Leo and Vincent" loading="lazy" decoding="async">
             <span class="tag">Co-op adventure</span><span class="art-icon" aria-hidden="true">2P</span>
           </div>
           <div class="card-body">
             <h3>A Way Out</h3>
             <p>A cinematic co-op escape built for two players working together.</p>
-            <div class="variant-picker"><label for="variant-way-out">Choose an option</label><select class="variant-select" id="variant-way-out"><option value="">Select an option</option><option value="350">Primary PS5 — 350 EGP</option><option value="300">Primary PS4 — 300 EGP</option><option value="250">Secondary — 250 EGP</option></select></div>
+            <div class="variant-picker"><label for="variant-way-out">Choose an option</label><select class="variant-select" id="variant-way-out"><option value="">Select an option</option><option value="450">Primary PS5 — 450 EGP</option><option value="400">Primary PS4 — 400 EGP</option><option value="350">Secondary — 350 EGP</option></select></div>
             <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
           </div>
         </article>
 
-        <article class="card" data-name="FC 27">
+        <article class="card" data-name="FC 27" data-category="games">
           <div class="art" style="--tone-a:#174e3c;--tone-b:#172641;--glow:rgba(72,235,170,.43)">
-            <img class="art-image" src="https://pngdownload.io/wp-content/uploads/2026/08/FC-27-Logo-White-768x576.avif" alt="Official EA Sports FC 27 artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/fc-27.jpg" alt="Official EA Sports FC 27 artwork" loading="lazy" decoding="async">
             <span class="tag">Football</span><span class="art-icon" aria-hidden="true">FC</span>
           </div>
           <div class="card-body">
             <h3>FC 27</h3>
             <p>Build your squad and take the pitch in the next football season.</p>
-            <div class="variant-picker"><label for="variant-fc27">Choose an option</label><select class="variant-select" id="variant-fc27"><option value="">Select an option</option><option value="1100">Prim 5 — 1100 EGP</option><option value="600">Sec — 600 EGP</option><option value="400">Prim 4 — 400 EGP</option></select></div>
+            <div class="variant-picker"><label for="variant-fc27">Choose an option</label><select class="variant-select" id="variant-fc27"><option value="">Select an option</option><option value="1200">Primary PS5 — 1200 EGP</option><option value="700">Secondary — 700 EGP</option><option value="500">Primary PS4 — 500 EGP</option><option value="2700">Full — 2700 EGP</option></select></div>
             <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
           </div>
         </article>
 
-        <article class="card" data-name="GTA 6">
+        <article class="card" data-name="GTA 6" data-category="coming-soon">
           <div class="art" style="--tone-a:#75452d;--tone-b:#36274e;--glow:rgba(255,145,91,.45)">
-            <img class="art-image" src="https://pngdownload.io/wp-content/uploads/2023/12/GTA-6-Logo-PNG-from-Grand-Theft-Auto-VI-Transparent-jpg-768x626.webp" alt="Official Grand Theft Auto VI artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/gta-6.jpg" alt="Official Grand Theft Auto VI artwork" loading="lazy" decoding="async">
             <span class="tag">Open world</span><span class="art-icon" aria-hidden="true">VI</span>
           </div>
           <div class="card-body">
             <h3>GTA 6</h3>
             <p>Get ready for a bold new open-world crime adventure.</p>
-            <div class="variant-picker"><label for="variant-gta6">Choose an option</label><select class="variant-select" id="variant-gta6"><option value="">Select an option</option><option value="2850">Prim 5 · Ultimate — 2850 EGP</option><option value="2100">Sec · Ultimate — 2100 EGP</option><option value="2600">Prim 5 · Standard — 2600 EGP</option><option value="1650">Sec · Standard — 1650 EGP</option></select></div>
+            <div class="variant-picker"><label for="variant-gta6">Choose an option</label><select class="variant-select" id="variant-gta6"><option value="">Select an option</option><option value="2950">Ultimate Primary — 2950 EGP</option><option value="2200">Ultimate Secondary — 2200 EGP</option><option value="2700">Standard Primary — 2700 EGP</option><option value="1750">Standard Secondary — 1750 EGP</option><option value="4200">Standard Full — 4200 EGP</option><option value="5200">Ultimate Full — 5200 EGP</option></select></div>
             <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
           </div>
         </article>
 
-        <article class="card" data-name="PS Plus">
+        <article class="card" data-name="PS Plus" data-category="memberships">
           <div class="art" style="--tone-a:#174e71;--tone-b:#1c2450;--glow:rgba(84,231,255,.44)">
-            <img class="art-image" src="data:image/jpeg;base64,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" alt="Official PlayStation Plus game collection artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/ps-plus-hero.jpg" alt="Official PlayStation Plus game collection artwork" loading="lazy" decoding="async">
             <span class="tag">Subscription</span><span class="art-icon" aria-hidden="true">PS+</span>
           </div>
           <div class="card-body">
@@ -452,26 +528,218 @@
             <p>Choose your membership and unlock more ways to play on PlayStation.</p>
             <div class="variant-picker"><label for="variant-psplus">Choose a plan</label><select class="variant-select" id="variant-psplus">
               <option value="">Select a plan</option>
-              <option value="650">Extra · 1 month · Full — 650 EGP</option><option value="550">Extra · 1 month · Primary 5 — 550 EGP</option><option value="300">Extra · 1 month · Primary 4 — 300 EGP</option><option value="200">Extra · 1 month · Secondary — 200 EGP</option>
-              <option value="1800">Extra · 3 months · Full — 1800 EGP</option><option value="1250">Extra · 3 months · Primary 5 — 1250 EGP</option><option value="550">Extra · 3 months · Primary 4 — 550 EGP</option><option value="350">Extra · 3 months · Secondary — 350 EGP</option>
-              <option value="4050">Extra · 12 months · Full — 4050 EGP</option><option value="2850">Extra · 12 months · Primary 5 — 2850 EGP</option><option value="900">Extra · 12 months · Primary 4 — 900 EGP</option><option value="650">Extra · 12 months · Secondary — 650 EGP</option>
-              <option value="550">Essential · 1 month · Full — 550 EGP</option><option value="450">Essential · 1 month · Primary 5 — 450 EGP</option><option value="225">Essential · 1 month · Primary 4 — 225 EGP</option><option value="125">Essential · 1 month · Secondary — 125 EGP</option>
-              <option value="1550">Essential · 3 months · Full — 1550 EGP</option><option value="850">Essential · 3 months · Primary 5 — 850 EGP</option><option value="300">Essential · 3 months · Primary 4 — 300 EGP</option><option value="200">Essential · 3 months · Secondary — 200 EGP</option>
-              <option value="2350">Essential · 12 months · Full — 2350 EGP</option><option value="2050">Essential · 12 months · Primary 5 — 2050 EGP</option><option value="550">Essential · 12 months · Primary 4 — 550 EGP</option><option value="400">Essential · 12 months · Secondary — 400 EGP</option>
+              <option value="750">Extra · 1 month · Full — 750 EGP</option><option value="650">Extra · 1 month · Primary 5 — 650 EGP</option><option value="400">Extra · 1 month · Primary 4 — 400 EGP</option><option value="300">Extra · 1 month · Secondary — 300 EGP</option>
+              <option value="1900">Extra · 3 months · Full — 1900 EGP</option><option value="1350">Extra · 3 months · Primary 5 — 1350 EGP</option><option value="650">Extra · 3 months · Primary 4 — 650 EGP</option><option value="450">Extra · 3 months · Secondary — 450 EGP</option>
+              <option value="4150">Extra · 12 months · Full — 4150 EGP</option><option value="2950">Extra · 12 months · Primary 5 — 2950 EGP</option><option value="1000">Extra · 12 months · Primary 4 — 1000 EGP</option><option value="750">Extra · 12 months · Secondary — 750 EGP</option>
+              <option value="650">Essential · 1 month · Full — 650 EGP</option><option value="550">Essential · 1 month · Primary 5 — 550 EGP</option><option value="325">Essential · 1 month · Primary 4 — 325 EGP</option><option value="225">Essential · 1 month · Secondary — 225 EGP</option>
+              <option value="1650">Essential · 3 months · Full — 1650 EGP</option><option value="950">Essential · 3 months · Primary 5 — 950 EGP</option><option value="400">Essential · 3 months · Primary 4 — 400 EGP</option><option value="300">Essential · 3 months · Secondary — 300 EGP</option>
+              <option value="2450">Essential · 12 months · Full — 2450 EGP</option><option value="2150">Essential · 12 months · Primary 5 — 2150 EGP</option><option value="650">Essential · 12 months · Primary 4 — 650 EGP</option><option value="500">Essential · 12 months · Secondary — 500 EGP</option>
             </select></div>
             <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
           </div>
         </article>
 
-        <article class="card" data-name="007 First Light">
+        <article class="card" data-name="007 First Light" data-category="games">
           <div class="art" style="--tone-a:#594d32;--tone-b:#19282e;--glow:rgba(240,202,104,.4)">
-            <img class="art-image" src="data:image/webp;base64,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" alt="Official 007 First Light game artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/007-first-light-cover.jpg" alt="Official 007 First Light game artwork" loading="lazy" decoding="async">
             <span class="tag">Action adventure</span><span class="art-icon" aria-hidden="true">007</span>
           </div>
           <div class="card-body">
             <h3>007 First Light</h3>
             <p>Step into a spy thriller full of intrigue, action, and high stakes.</p>
-            <div class="variant-picker"><label for="variant-007">Choose an option</label><select class="variant-select" id="variant-007"><option value="">Select an option</option><option value="2100">Prim 5 — 2100 EGP</option><option value="1550">Sec — 1550 EGP</option></select></div>
+            <div class="variant-picker"><label for="variant-007">Choose an option</label><select class="variant-select" id="variant-007"><option value="">Select an option</option><option value="2200">Primary — 2200 EGP</option><option value="1650">Secondary — 1650 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Marvel's Wolverine" data-category="games">
+          <div class="art" style="--tone-a:#56332b;--tone-b:#1a1720;--glow:rgba(200,88,73,.4)">
+            <span class="tag">Action · PS5</span><span class="art-icon" aria-hidden="true">W</span>
+          </div>
+          <div class="card-body">
+            <h3>Marvel's Wolverine</h3>
+            <p>Take on a brutal superhero adventure on PlayStation 5.</p>
+            <div class="variant-picker"><label for="variant-wolverine">Choose an option</label><select class="variant-select" id="variant-wolverine"><option value="">Select an option</option><option value="2100">Primary — 2100 EGP</option><option value="1600">Secondary — 1600 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Call of Duty Modern Warfare" data-category="games">
+          <div class="art" style="--tone-a:#4b5134;--tone-b:#191d1b;--glow:rgba(181,195,96,.35)">
+            <span class="tag">Shooter · PS5</span><span class="art-icon" aria-hidden="true">COD</span>
+          </div>
+          <div class="card-body">
+            <h3>Call of Duty: Modern Warfare</h3>
+            <p>Join the fight in this action-packed military shooter.</p>
+            <div class="variant-picker"><label for="variant-cod">Choose an option</label><select class="variant-select" id="variant-cod"><option value="">Select an option</option><option value="2100">Primary — 2100 EGP</option><option value="1750">Secondary — 1750 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Mortal Kombat 11" data-category="games">
+          <div class="art" style="--tone-a:#6c2f25;--tone-b:#211214;--glow:rgba(255,108,68,.4)">
+            <span class="tag">Fighting · PS4 & PS5</span><span class="art-icon" aria-hidden="true">MK</span>
+          </div>
+          <div class="card-body">
+            <h3>Mortal Kombat 11</h3>
+            <p>Choose your fighter and battle across the Mortal Kombat universe.</p>
+            <div class="variant-picker"><label for="variant-mk11">Choose an option</label><select class="variant-select" id="variant-mk11"><option value="">Select an option</option><option value="300">Primary PS5 — 300 EGP</option><option value="250">Primary PS4 — 250 EGP</option><option value="200">Secondary PS4 & PS5 — 200 EGP</option><option value="550">Full — 550 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Assassin's Creed Black Flag Resynced" data-category="games">
+          <div class="art" style="--tone-a:#35515a;--tone-b:#191c27;--glow:rgba(93,187,190,.37)">
+            <span class="tag">Adventure · PS5</span><span class="art-icon" aria-hidden="true">AC</span>
+          </div>
+          <div class="card-body">
+            <h3>Assassin's Creed Black Flag Resynced</h3>
+            <p>Set sail for a pirate adventure across the Caribbean.</p>
+            <div class="variant-picker"><label for="variant-ac-black-flag">Choose an option</label><select class="variant-select" id="variant-ac-black-flag"><option value="">Select an option</option><option value="1900">Primary — 1900 EGP</option><option value="1300">Secondary — 1300 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Rematch" data-category="games">
+          <div class="art" style="--tone-a:#225643;--tone-b:#151c27;--glow:rgba(75,222,156,.37)">
+            <span class="tag">Sports · PS5</span><span class="art-icon" aria-hidden="true">R</span>
+          </div>
+          <div class="card-body">
+            <h3>Rematch</h3>
+            <p>Fast-paced football action built around competitive team play.</p>
+            <div class="variant-picker"><label for="variant-rematch">Choose an option</label><select class="variant-select" id="variant-rematch"><option value="">Select an option</option><option value="1100">Primary — 1100 EGP</option><option value="600">Secondary — 600 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="The Crew Motorfest" data-category="games">
+          <div class="art" style="--tone-a:#3d4565;--tone-b:#1b1721;--glow:rgba(103,173,255,.4)">
+            <span class="tag">Racing · PS4 & PS5</span><span class="art-icon" aria-hidden="true">TC</span>
+          </div>
+          <div class="card-body">
+            <h3>The Crew Motorfest</h3>
+            <p>Race through a vibrant open-world festival of cars and culture.</p>
+            <div class="variant-picker"><label for="variant-crew-motorfest">Choose an option</label><select class="variant-select" id="variant-crew-motorfest"><option value="">Select an option</option><option value="850">Primary PS5 — 850 EGP</option><option value="600">Primary PS4 — 600 EGP</option><option value="450">Secondary PS4 & PS5 — 450 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="NBA 2K27" data-category="games">
+          <div class="art" style="--tone-a:#66432e;--tone-b:#201821;--glow:rgba(255,166,89,.38)">
+            <span class="tag">Sports · PS5</span><span class="art-icon" aria-hidden="true">NBA</span>
+          </div>
+          <div class="card-body">
+            <h3>NBA 2K27</h3>
+            <p>Hit the court and build your basketball legacy.</p>
+            <div class="variant-picker"><label for="variant-nba27">Choose an option</label><select class="variant-select" id="variant-nba27"><option value="">Select an option</option><option value="1900">Primary — 1900 EGP</option><option value="1400">Secondary — 1400 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="The Last of Us Remastered" data-category="games">
+          <div class="art" style="--tone-a:#40533d;--tone-b:#171b20;--glow:rgba(138,187,104,.35)">
+            <span class="tag">Adventure · PS4 & PS5</span><span class="art-icon" aria-hidden="true">TLOU</span>
+          </div>
+          <div class="card-body">
+            <h3>The Last of Us Remastered</h3>
+            <p>Experience a moving story of survival in a changed world.</p>
+            <div class="variant-picker"><label for="variant-last-of-us">Choose an option</label><select class="variant-select" id="variant-last-of-us"><option value="">Select an option</option><option value="400">Primary PS5 — 400 EGP</option><option value="375">Primary PS4 — 375 EGP</option><option value="325">Secondary PS4 & PS5 — 325 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="God of War Ragnarok" data-category="games">
+          <div class="art" style="--tone-a:#3b4e5e;--tone-b:#1c1921;--glow:rgba(134,191,230,.38)">
+            <span class="tag">Action · PS4 & PS5</span><span class="art-icon" aria-hidden="true">GOW</span>
+          </div>
+          <div class="card-body">
+            <h3>God of War Ragnarök</h3>
+            <p>Join Kratos and Atreus on a mythic journey across the realms.</p>
+            <div class="variant-picker"><label for="variant-gow">Choose an option</label><select class="variant-select" id="variant-gow"><option value="">Select an option</option><option value="1100">Primary PS5 — 1100 EGP</option><option value="900">Primary PS4 — 900 EGP</option><option value="650">Secondary PS4 & PS5 — 650 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Resident Evil Requiem" data-category="games">
+          <div class="art" style="--tone-a:#4a323c;--tone-b:#17151e;--glow:rgba(184,83,104,.38)">
+            <span class="tag">Horror · PS5</span><span class="art-icon" aria-hidden="true">RE</span>
+          </div>
+          <div class="card-body">
+            <h3>Resident Evil Requiem</h3>
+            <p>Face a new survival horror story in the Resident Evil universe.</p>
+            <div class="variant-picker"><label for="variant-requiem">Choose an option</label><select class="variant-select" id="variant-requiem"><option value="">Select an option</option><option value="1900">Primary PS5 — 1900 EGP</option><option value="1500">Secondary — 1500 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Battlefield 6" data-category="games">
+          <div class="art" style="--tone-a:#554536;--tone-b:#1b1a20;--glow:rgba(214,157,91,.35)">
+            <span class="tag">Shooter · PS5</span><span class="art-icon" aria-hidden="true">BF6</span>
+          </div>
+          <div class="card-body">
+            <h3>Battlefield 6</h3>
+            <p>Fight across large-scale battlefields in a modern military shooter.</p>
+            <div class="variant-picker"><label for="variant-bf6">Choose an option</label><select class="variant-select" id="variant-bf6"><option value="">Select an option</option><option value="1600">Primary PS5 — 1600 EGP</option><option value="1100">Secondary — 1100 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Ghost of Yotei" data-category="games">
+          <div class="art" style="--tone-a:#654149;--tone-b:#1b1824;--glow:rgba(221,122,126,.36)">
+            <span class="tag">Adventure · PS5</span><span class="art-icon" aria-hidden="true">G</span>
+          </div>
+          <div class="card-body">
+            <h3>Ghost of Yōtei</h3>
+            <p>Set out on a new samurai adventure through northern Japan.</p>
+            <div class="variant-picker"><label for="variant-yotei">Choose an option</label><select class="variant-select" id="variant-yotei"><option value="">Select an option</option><option value="1900">Primary PS5 — 1900 EGP</option><option value="1500">Secondary — 1500 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="The Last of Us Part II" data-category="games">
+          <div class="art" style="--tone-a:#40533d;--tone-b:#171b20;--glow:rgba(138,187,104,.35)">
+            <span class="tag">Adventure · PS4 & PS5</span><span class="art-icon" aria-hidden="true">TLOU II</span>
+          </div>
+          <div class="card-body">
+            <h3>The Last of Us Part II</h3>
+            <p>Continue an acclaimed story of loss, survival, and difficult choices.</p>
+            <div class="variant-picker"><label for="variant-last-of-us-2">Choose an option</label><select class="variant-select" id="variant-last-of-us-2"><option value="">Select an option</option><option value="900">Primary PS5 — 900 EGP</option><option value="550">Primary PS4 — 550 EGP</option><option value="600">Secondary — 600 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Grand Theft Auto V" data-category="games">
+          <div class="art" style="--tone-a:#74603d;--tone-b:#1f2420;--glow:rgba(199,180,93,.35)">
+            <span class="tag">Open world · PS4 & PS5</span><span class="art-icon" aria-hidden="true">V</span>
+          </div>
+          <div class="card-body">
+            <h3>Grand Theft Auto V</h3>
+            <p>Explore Los Santos and follow three intertwined criminal stories.</p>
+            <div class="variant-picker"><label for="variant-gta5">Choose an option</label><select class="variant-select" id="variant-gta5"><option value="">Select an option</option><option value="500">Primary PS5 — 500 EGP</option><option value="375">Primary PS4 — 375 EGP</option><option value="275">Secondary PS4 & PS5 — 275 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Battlefield 2042" data-category="games">
+          <div class="art" style="--tone-a:#475242;--tone-b:#191b20;--glow:rgba(169,196,104,.35)">
+            <span class="tag">Shooter · PS4 & PS5</span><span class="art-icon" aria-hidden="true">BF</span>
+          </div>
+          <div class="card-body">
+            <h3>Battlefield 2042</h3>
+            <p>Deploy into a near-future battlefield with all-out multiplayer combat.</p>
+            <div class="variant-picker"><label for="variant-bf2042">Choose an option</label><select class="variant-select" id="variant-bf2042"><option value="">Select an option</option><option value="300">Primary PS5 — 300 EGP</option><option value="250">Primary PS4 — 250 EGP</option><option value="230">Secondary — 230 EGP</option></select></div>
+            <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Fortnite V-Bucks and Packs" data-category="memberships">
+          <div class="art" style="--tone-a:#2b204f;--tone-b:#171c3a;--glow:rgba(167,139,250,.55)">
+            <span class="tag">Fortnite · Add-ons</span><span class="art-icon" aria-hidden="true">FN</span>
+          </div>
+          <div class="card-body">
+            <h3>Fortnite V-Bucks & Packs</h3>
+            <p>Choose from V-Bucks bundles, Crew, and starter packs.</p>
+            <div class="variant-picker"><label for="variant-vbucks">Choose an option</label><select class="variant-select" id="variant-vbucks"><option value="">Select an option</option><option value="120">100 V-Bucks Gift — 120 EGP</option><option value="350">Crew Pack — 350 EGP</option><option value="350">Starter Pack — 350 EGP</option><option value="400">800 V-Bucks — 400 EGP</option><option value="800">2,400 V-Bucks — 800 EGP</option><option value="1000">4,500 V-Bucks — 1000 EGP</option><option value="2300">12,500 V-Bucks — 2300 EGP</option></select></div>
             <div class="card-bottom"><button class="add" type="button">Add to cart</button></div>
           </div>
         </article>
@@ -483,7 +751,6 @@
         <p class="cart-empty" id="cart-empty">Your cart is empty. Choose a product option to add it here.</p>
         <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
         <div class="cart-total" id="cart-total" hidden><span>Total</span><strong id="cart-total-value">0 EGP</strong></div>
-        <a class="whatsapp-buy" id="whatsapp-buy" href="https://wa.me/201030455490" target="_blank" rel="noopener noreferrer" hidden>Buy on WhatsApp</a>
       </div>
     </section>
   </main>
@@ -501,8 +768,9 @@
     const cartEmpty = document.getElementById("cart-empty");
     const cartTotal = document.getElementById("cart-total");
     const cartTotalValue = document.getElementById("cart-total-value");
-    const whatsappBuy = document.getElementById("whatsapp-buy");
     const cart = [];
+    const categoryFilters = Array.from(document.querySelectorAll(".category-filter"));
+    let activeCategory = "all";
 
     document.querySelectorAll(".art-image").forEach((image) => {
       const markLoaded = () => image.closest(".art").classList.add("has-image");
@@ -510,12 +778,14 @@
       else image.addEventListener("load", markLoaded, { once: true });
     });
 
-    search.addEventListener("input", () => {
+    function filterProducts() {
       const query = search.value.trim().toLowerCase();
       let visibleProducts = 0;
 
       products.forEach((product) => {
-        const matches = product.dataset.name.toLowerCase().includes(query);
+        const matchesName = product.dataset.name.toLowerCase().includes(query);
+        const matchesCategory = activeCategory === "all" || product.dataset.category === activeCategory;
+        const matches = matchesName && matchesCategory;
         product.hidden = !matches;
         if (matches) visibleProducts += 1;
       });
@@ -529,6 +799,28 @@
       } else if (visibleProducts > 0 && emptyMessage) {
         emptyMessage.remove();
       }
+    }
+
+    search.addEventListener("input", filterProducts);
+
+    categoryFilters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        activeCategory = filter.dataset.filter;
+        categoryFilters.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button === filter));
+        });
+        filterProducts();
+      });
+    });
+
+    document.querySelectorAll("[data-nav-filter]").forEach((link) => {
+      link.addEventListener("click", () => {
+        activeCategory = link.dataset.navFilter;
+        categoryFilters.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.filter === activeCategory));
+        });
+        filterProducts();
+      });
     });
 
     function renderCart() {
@@ -539,14 +831,7 @@
       cartLink.setAttribute("aria-label", `Go to cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
       cartEmpty.hidden = cart.length > 0;
       cartTotal.hidden = cart.length === 0;
-      whatsappBuy.hidden = cart.length === 0;
       cartTotalValue.textContent = `${total} EGP`;
-      const orderMessage = [
-        "Hello, I'd like to place an order:",
-        ...cart.map((item) => `${item.name} — ${item.variant} × ${item.quantity}: ${item.price * item.quantity} EGP`),
-        `Total: ${total} EGP`,
-      ].join("\n");
-      whatsappBuy.href = `https://wa.me/201030455490?text=${encodeURIComponent(orderMessage)}`;
 
       cart.forEach((item, index) => {
         const row = document.createElement("li");
