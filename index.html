@@ -338,6 +338,21 @@
     }
 
     .add:hover { background: #165ed8; transform: translateY(-1px); }
+    .whatsapp-checkout {
+      width: 100%;
+      margin-top: 16px;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 9px;
+      background: #128c7e;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+      transition: filter .2s ease, transform .2s ease;
+    }
+
+    .whatsapp-checkout:hover { background: #0e766a; transform: translateY(-1px); }
     .selection-error { margin: 0; color: #b3d5ff; font-size: 11px; }
     .empty { grid-column: 1 / -1; padding: 32px; color: var(--muted); text-align: center; }
 
@@ -764,6 +779,7 @@
         <p class="cart-empty" id="cart-empty">Your cart is empty. Choose a product option to add it here.</p>
         <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
         <div class="cart-total" id="cart-total" hidden><span>Total</span><strong id="cart-total-value">0 EGP</strong></div>
+        <button class="whatsapp-checkout" id="whatsapp-checkout" type="button" hidden>Buy on WhatsApp</button>
       </div>
     </section>
   </main>
@@ -781,6 +797,7 @@
     const cartEmpty = document.getElementById("cart-empty");
     const cartTotal = document.getElementById("cart-total");
     const cartTotalValue = document.getElementById("cart-total-value");
+    const whatsappCheckout = document.getElementById("whatsapp-checkout");
     const cart = [];
     const categoryFilters = Array.from(document.querySelectorAll(".category-filter"));
     let activeCategory = "all";
@@ -844,6 +861,7 @@
       cartLink.setAttribute("aria-label", `Go to cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
       cartEmpty.hidden = cart.length > 0;
       cartTotal.hidden = cart.length === 0;
+      whatsappCheckout.hidden = cart.length === 0;
       cartTotalValue.textContent = `${total} EGP`;
 
       cart.forEach((item, index) => {
@@ -911,6 +929,16 @@
         button.textContent = "Added ✓";
         window.setTimeout(() => { button.textContent = "Add to cart"; }, 1100);
       });
+    });
+
+    whatsappCheckout.addEventListener("click", () => {
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const items = cart.map((item) =>
+        `- ${item.name} (${item.variant}) × ${item.quantity} — ${item.price * item.quantity} EGP`
+      );
+      const message = `Hello! I'd like to buy:\n${items.join("\n")}\nTotal: ${total} EGP`;
+      const whatsappUrl = `https://wa.me/201030455490?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
 
     renderCart();
