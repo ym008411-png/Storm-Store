@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#40b8d8"/>
+      <stop offset=".5" stop-color="#1f6c9c"/>
+      <stop offset="1" stop-color="#262653"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="210" fill="none" stroke="#a8efff" stroke-opacity=".22" stroke-width="38"/>
+  <path d="M180 205h98v116h72v87h-72v190h-98V408h-72v-87h72z" fill="#edfaff" opacity=".96"/>
+  <path d="M390 205h38v38h38v38h-38v38h-38v-38h-38v-38h38z" fill="#a8efff"/>
+  <text x="300" y="610" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="74" font-weight="900" text-anchor="middle">PS</text>
+  <text x="300" y="685" fill="#caf6ff" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="800" letter-spacing="8" text-anchor="middle">PLUS</text>
+</svg>

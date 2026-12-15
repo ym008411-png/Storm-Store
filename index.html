@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b090b">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <title>Storm Store — Level up your next game</title>
   <style>
     :root {
@@ -468,7 +469,7 @@
       <div class="grid" id="product-grid">
         <article class="card" data-name="Fortnite Crew" data-category="memberships">
           <div class="art" style="--tone-a:#2b204f;--tone-b:#171c3a;--glow:rgba(167,139,250,.55)">
-            <img class="art-image" src="images/fortnite-hero.webp" alt="Official Fortnite Crew character artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/fortnite-crew.svg" alt="Fortnite Crew artwork" loading="lazy" decoding="async">
             <span class="tag">Membership</span><span class="art-icon" aria-hidden="true">FN</span>
           </div>
           <div class="card-body">
@@ -520,7 +521,7 @@
 
         <article class="card" data-name="PS Plus" data-category="memberships">
           <div class="art" style="--tone-a:#174e71;--tone-b:#1c2450;--glow:rgba(84,231,255,.44)">
-            <img class="art-image" src="images/ps-plus-hero.jpg" alt="Official PlayStation Plus game collection artwork" loading="lazy" decoding="async">
+            <img class="art-image" src="images/ps-plus.svg" alt="PlayStation Plus subscription artwork" loading="lazy" decoding="async">
             <span class="tag">Subscription</span><span class="art-icon" aria-hidden="true">PS+</span>
           </div>
           <div class="card-body">
@@ -749,6 +750,7 @@
 
         <article class="card" data-name="Fortnite V-Bucks and Packs" data-category="memberships">
           <div class="art" style="--tone-a:#2b204f;--tone-b:#171c3a;--glow:rgba(167,139,250,.55)">
+            <img class="art-image" src="images/fortnite-vbucks.svg" alt="Fortnite V-Bucks and packs artwork" loading="lazy" decoding="async">
             <span class="tag">Fortnite · Add-ons</span><span class="art-icon" aria-hidden="true">FN</span>
           </div>
           <div class="card-body">
@@ -792,8 +794,16 @@
 
     document.querySelectorAll(".art-image").forEach((image) => {
       const markLoaded = () => image.closest(".art").classList.add("has-image");
+      const markFailed = () => {
+        image.hidden = true;
+        image.closest(".art").classList.remove("has-image");
+      };
       if (image.complete && image.naturalWidth > 0) markLoaded();
-      else image.addEventListener("load", markLoaded, { once: true });
+      else if (image.complete) markFailed();
+      else {
+        image.addEventListener("load", markLoaded, { once: true });
+        image.addEventListener("error", markFailed, { once: true });
+      }
     });
 
     function filterProducts() {
