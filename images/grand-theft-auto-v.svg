@@ -1,11 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#74603d"/><stop offset="1" stop-color="#1f2420"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b8d7dd"/>
+      <stop offset=".55" stop-color="#7b9ca2"/>
+      <stop offset="1" stop-color="#30434b"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f9c66a"/>
+      <stop offset="1" stop-color="#f06f45"/>
+    </linearGradient>
+    <linearGradient id="street" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d0bb9a"/>
+      <stop offset="1" stop-color="#72644f"/>
+    </linearGradient>
   </defs>
-  <rect width="600" height="800" fill="url(#bg)"/>
-  <circle cx="300" cy="220" r="260" fill="url(#glow)"/>
-  <path d="M40 620L220 430l90 90 120-170 130 270v180H40z" fill="#090809" opacity=".42"/>
-  <text x="300" y="300" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="800" text-anchor="middle"><tspan x="300" dy="0">GRAND THEFT AUTO V</tspan></text>
-  <rect x="210" y="700" width="180" height="8" rx="4" fill="#fff" opacity=".8"/>
+  <rect width="600" height="800" fill="url(#sky)"/>
+  <circle cx="455" cy="155" r="92" fill="url(#sun)" opacity=".92"/>
+  <path d="M0 430L72 395l48 18 55-58 64 36 74-86 72 72 74-44 141 95v372H0z" fill="#5e6864" opacity=".78"/>
+  <path d="M0 478l90-28 70 38 95-62 88 48 92-54 165 70v310H0z" fill="#27373a"/>
+  <g fill="#1d292b" opacity=".95">
+    <rect x="36" y="430" width="58" height="150"/><rect x="102" y="390" width="82" height="190"/>
+    <rect x="198" y="440" width="66" height="140"/><rect x="278" y="355" width="95" height="225"/>
+    <rect x="390" y="420" width="72" height="160"/><rect x="478" y="382" width="86" height="198"/>
+  </g>
+  <g fill="#e9c879" opacity=".72">
+    <rect x="116" y="416" width="12" height="18"/><rect x="145" y="416" width="12" height="18"/>
+    <rect x="292" y="385" width="14" height="20"/><rect x="329" y="385" width="14" height="20"/>
+    <rect x="405" y="448" width="13" height="18"/><rect x="436" y="448" width="13" height="18"/>
+  </g>
+  <path d="M145 800L265 570h70l140 230z" fill="url(#street)"/>
+  <path d="M300 800L298 568" stroke="#f2dfba" stroke-width="8" stroke-dasharray="32 24" opacity=".7"/>
+  <g transform="translate(95 530)">
+    <circle cx="72" cy="62" r="44" fill="#192124"/>
+    <circle cx="72" cy="62" r="32" fill="#d29a62"/>
+    <path d="M40 62c9-54 54-60 70-12-20-9-45-3-70 12z" fill="#3c2722"/>
+  </g>
+  <g transform="translate(390 520)">
+    <circle cx="50" cy="70" r="42" fill="#1a2426"/>
+    <circle cx="50" cy="70" r="30" fill="#9a6545"/>
+    <path d="M21 64c12-46 52-50 61-8-19-8-38-5-61 8z" fill="#d8c4a5"/>
+  </g>
+  <rect y="650" width="600" height="150" fill="#172023" opacity=".18"/>
+  <text x="300" y="710" fill="#fff" stroke="#172023" stroke-width="5" paint-order="stroke" font-family="Arial Black,Arial,sans-serif" font-size="68" font-style="italic" font-weight="900" text-anchor="middle">GTA</text>
+  <text x="300" y="758" fill="#dcecf0" stroke="#172023" stroke-width="3" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="900" letter-spacing="14" text-anchor="middle">V</text>
 </svg>
