@@ -36,7 +36,7 @@
 
     .topbar {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto 1fr auto auto;
       gap: 30px;
       min-height: 76px;
       align-items: center;
@@ -72,6 +72,19 @@
     .main-nav { display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 32px); }
     .main-nav a { color: #d3cbd0; font-size: 12px; font-weight: 750; text-decoration: none; transition: color .18s ease; }
     .main-nav a:hover { color: var(--red-soft); }
+
+    .language-toggle {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .language-toggle:hover { border-color: var(--red); background: rgba(58,126,255,.09); }
 
     .cart {
       display: inline-flex;
@@ -368,7 +381,7 @@
     }
 
     @media (max-width: 900px) {
-      .topbar { grid-template-columns: auto 1fr auto; gap: 18px; }
+      .topbar { grid-template-columns: auto 1fr auto auto; gap: 18px; }
       .main-nav { gap: 15px; }
       .main-nav a { font-size: 11px; }
       .hero { gap: 22px; padding: 32px; }
@@ -378,7 +391,7 @@
 
     @media (max-width: 680px) {
       .wrap { width: min(100% - 30px, 1270px); }
-      .topbar { grid-template-columns: 1fr auto; min-height: 68px; gap: 10px; }
+      .topbar { grid-template-columns: 1fr auto auto; min-height: 68px; gap: 10px; }
       .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; overflow-x: auto; padding: 0 0 13px; }
       .main-nav a { flex: 0 0 auto; }
       .hero { grid-template-columns: 1fr; gap: 21px; min-height: 0; margin-top: 18px; padding: 27px 23px; }
@@ -396,7 +409,7 @@
     }
 
     @media (min-width: 681px) and (max-width: 760px) {
-      .topbar { grid-template-columns: auto 1fr auto; }
+      .topbar { grid-template-columns: auto 1fr auto auto; }
       .main-nav { grid-column: 1 / -1; grid-row: 2; padding-bottom: 12px; }
       .hero { grid-template-columns: 1fr; }
       .hero-aside { justify-self: start; max-width: none; }
@@ -405,9 +418,13 @@
     @media (max-width: 390px) {
       .brand { font-size: 16px; }
       .cart { gap: 6px; padding: 8px 9px; }
+      .language-toggle { padding: 8px 9px; }
       .hero { padding: 23px 18px; }
       .payment-tags span { font-size: 8px; }
     }
+
+    html[lang="ar"] h1, html[lang="ar"] .card h3 { letter-spacing: 0; }
+    html[lang="ar"] .tag { left: auto; right: 12px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -425,6 +442,7 @@
       <a href="#catalog" data-nav-filter="games">Games</a>
       <a href="#catalog" data-nav-filter="memberships">Memberships</a>
     </nav>
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language to Arabic">العربية</button>
     <a class="cart" href="#cart" aria-label="Go to cart, 0 items">
       <span aria-hidden="true">♧</span>
       <span>Cart</span>
@@ -778,6 +796,230 @@
   </footer>
 
   <script>
+    const arabicTranslations = {
+      "Storm Store — Level up your next game": "ستورم ستور — ارتقِ بتجربتك في اللعب",
+      "All products": "كل المنتجات",
+      "Games": "الألعاب",
+      "Memberships": "العضويات",
+      "Cart": "السلة",
+      "Your next level starts here": "مستواك التالي يبدأ من هنا",
+      "Games worth": "ألعاب تستحق ",
+      "getting excited for.": "أن تتحمس لها.",
+      "Discover games and memberships, choose the edition that suits you, and build your next great gaming moment.": "اكتشف الألعاب والعضويات، واختر النسخة المناسبة لك، واستعد لتجربة لعب رائعة.",
+      "Explore the collection": "استكشف المجموعة",
+      "The Storm Store edit": "اختيارات ستورم ستور",
+      "Find your next favorite.": "اعثر على لعبتك المفضلة التالية.",
+      "Browse hand-picked games and PlayStation memberships, with options and prices shown up front.": "تصفح ألعابًا مختارة وعضويات بلايستيشن، مع عرض الخيارات والأسعار بوضوح.",
+      "PLAYSTATION": "بلايستيشن",
+      "GAMES": "ألعاب",
+      "MEMBERSHIPS": "عضويات",
+      "The collection": "المجموعة",
+      "All offers and products": "جميع العروض والمنتجات",
+      "Search products": "ابحث عن المنتجات",
+      "Search games and memberships...": "ابحث عن الألعاب والعضويات...",
+      "Membership": "عضوية",
+      "Fortnite Crew": "فورتنايت كرو",
+      "Monthly membership packed with in-game perks and fresh style.": "عضوية شهرية مليئة بالمزايا داخل اللعبة والمظهر المتجدد.",
+      "Choose an option": "اختر أحد الخيارات",
+      "Select an option": "حدد خيارًا",
+      "Choose a plan": "اختر باقة",
+      "Select a plan": "حدد باقة",
+      "Fortnite Crew — 350 EGP": "فورتنايت كرو — 350 ج.م",
+      "Co-op adventure": "مغامرة تعاونية",
+      "A Way Out": "إيه وي أوت",
+      "A cinematic co-op escape built for two players working together.": "مغامرة سينمائية تعاونية للاعبين يعملان معًا للهروب.",
+      "Primary PS5 — 450 EGP": "أساسي PS5 — 450 ج.م",
+      "Primary PS4 — 400 EGP": "أساسي PS4 — 400 ج.م",
+      "Secondary — 350 EGP": "ثانوي — 350 ج.م",
+      "Football": "كرة قدم",
+      "FC 27": "إف سي ٢٧",
+      "Build your squad and take the pitch in the next football season.": "كوّن فريقك وانزل إلى الملعب في موسم كرة القدم القادم.",
+      "Primary PS5 — 1200 EGP": "أساسي PS5 — 1200 ج.م",
+      "Secondary — 700 EGP": "ثانوي — 700 ج.م",
+      "Primary PS4 — 500 EGP": "أساسي PS4 — 500 ج.م",
+      "Full — 2700 EGP": "كامل — 2700 ج.م",
+      "Available now": "متوفر الآن",
+      "GTA 6": "جراند ثفت أوتو ٦",
+      "Jump into a bold new open-world crime adventure, available now.": "انطلق في مغامرة جريمة جريئة بعالم مفتوح، متوفرة الآن.",
+      "Ultimate Prim5 — 2500 EGP": "ألتيميت أساسي PS5 — 2500 ج.م",
+      "Ultimate Secondary — 1700 EGP": "ألتيميت ثانوي — 1700 ج.م",
+      "Standard Prim5 — 2000 EGP": "ستاندرد أساسي PS5 — 2000 ج.م",
+      "Standard Secondary — 1300 EGP": "ستاندرد ثانوي — 1300 ج.م",
+      "Standard Full — 4200 EGP": "ستاندرد كامل — 4200 ج.م",
+      "Ultimate Full — 5200 EGP": "ألتيميت كامل — 5200 ج.م",
+      "Subscription": "اشتراك",
+      "PS Plus": "بلايستيشن بلس",
+      "Choose your membership and unlock more ways to play on PlayStation.": "اختر عضويتك واكتشف طرقًا أكثر للعب على بلايستيشن.",
+      "Extra · 1 month · Full — 650 EGP": "إكسترا · شهر واحد · كامل — 650 ج.م",
+      "Extra · 1 month · Primary 5 — 550 EGP": "إكسترا · شهر واحد · أساسي PS5 — 550 ج.م",
+      "Extra · 1 month · Primary 4 — 300 EGP": "إكسترا · شهر واحد · أساسي PS4 — 300 ج.م",
+      "Extra · 1 month · Secondary — 200 EGP": "إكسترا · شهر واحد · ثانوي — 200 ج.م",
+      "Extra · 3 months · Full — 2050 EGP": "إكسترا · 3 أشهر · كامل — 2050 ج.م",
+      "Extra · 3 months · Primary 5 — 1550 EGP": "إكسترا · 3 أشهر · أساسي PS5 — 1550 ج.م",
+      "Extra · 3 months · Primary 4 — 550 EGP": "إكسترا · 3 أشهر · أساسي PS4 — 550 ج.م",
+      "Extra · 3 months · Secondary — 350 EGP": "إكسترا · 3 أشهر · ثانوي — 350 ج.م",
+      "Extra · 12 months · Full — 4050 EGP": "إكسترا · 12 شهرًا · كامل — 4050 ج.م",
+      "Extra · 12 months · Primary 5 — 2850 EGP": "إكسترا · 12 شهرًا · أساسي PS5 — 2850 ج.م",
+      "Extra · 12 months · Primary 4 — 1000 EGP": "إكسترا · 12 شهرًا · أساسي PS4 — 1000 ج.م",
+      "Extra · 12 months · Secondary — 900 EGP": "إكسترا · 12 شهرًا · ثانوي — 900 ج.م",
+      "Essential · 1 month · Full — 550 EGP": "إسينشال · شهر واحد · كامل — 550 ج.م",
+      "Essential · 1 month · Primary 5 — 450 EGP": "إسينشال · شهر واحد · أساسي PS5 — 450 ج.م",
+      "Essential · 1 month · Primary 4 — 250 EGP": "إسينشال · شهر واحد · أساسي PS4 — 250 ج.م",
+      "Essential · 1 month · Secondary — 150 EGP": "إسينشال · شهر واحد · ثانوي — 150 ج.م",
+      "Essential · 3 months · Full — 1550 EGP": "إسينشال · 3 أشهر · كامل — 1550 ج.م",
+      "Essential · 3 months · Primary 5 — 950 EGP": "إسينشال · 3 أشهر · أساسي PS5 — 950 ج.م",
+      "Essential · 3 months · Primary 4 — 500 EGP": "إسينشال · 3 أشهر · أساسي PS4 — 500 ج.م",
+      "Essential · 3 months · Secondary — 300 EGP": "إسينشال · 3 أشهر · ثانوي — 300 ج.م",
+      "Essential · 12 months · Full — 2350 EGP": "إسينشال · 12 شهرًا · كامل — 2350 ج.م",
+      "Essential · 12 months · Primary 5 — 2050 EGP": "إسينشال · 12 شهرًا · أساسي PS5 — 2050 ج.م",
+      "Essential · 12 months · Primary 4 — 1150 EGP": "إسينشال · 12 شهرًا · أساسي PS4 — 1150 ج.م",
+      "Essential · 12 months · Secondary — 500 EGP": "إسينشال · 12 شهرًا · ثانوي — 500 ج.م",
+      "Action adventure": "مغامرة وحركة",
+      "007 First Light": "007 فيرست لايت",
+      "Step into a spy thriller full of intrigue, action, and high stakes.": "عش أجواء قصة تجسس مليئة بالغموض والحركة والمخاطر.",
+      "Primary — 2200 EGP": "أساسي — 2200 ج.م",
+      "Secondary — 1650 EGP": "ثانوي — 1650 ج.م",
+      "Action · PS5": "حركة · PS5",
+      "Marvel's Wolverine": "مارفلز وولفرين",
+      "Take on a brutal superhero adventure on PlayStation 5.": "خض مغامرة أبطال خارقين مثيرة على بلايستيشن 5.",
+      "Primary — 2100 EGP": "أساسي — 2100 ج.م",
+      "Secondary — 1600 EGP": "ثانوي — 1600 ج.م",
+      "Shooter · PS5": "تصويب · PS5",
+      "Call of Duty: Modern Warfare": "كول أوف ديوتي: مودرن وورفير",
+      "Join the fight in this action-packed military shooter.": "شارك في القتال ضمن لعبة تصويب عسكرية مليئة بالحركة.",
+      "Secondary — 1750 EGP": "ثانوي — 1750 ج.م",
+      "Fighting · PS4 & PS5": "قتال · PS4 وPS5",
+      "Mortal Kombat 11": "مورتال كومبات 11",
+      "Choose your fighter and battle across the Mortal Kombat universe.": "اختر مقاتلك وخض المعارك في عالم مورتال كومبات.",
+      "Primary PS5 — 300 EGP": "أساسي PS5 — 300 ج.م",
+      "Primary PS4 — 250 EGP": "أساسي PS4 — 250 ج.م",
+      "Secondary PS4 & PS5 — 200 EGP": "ثانوي PS4 وPS5 — 200 ج.م",
+      "Full — 550 EGP": "كامل — 550 ج.م",
+      "Adventure · PS5": "مغامرة · PS5",
+      "Assassin's Creed Black Flag Resynced": "أساسنز كريد بلاك فلاج ريسينكد",
+      "Set sail for a pirate adventure across the Caribbean.": "أبحر في مغامرة قراصنة عبر البحر الكاريبي.",
+      "Primary — 1900 EGP": "أساسي — 1900 ج.م",
+      "Secondary — 1300 EGP": "ثانوي — 1300 ج.م",
+      "Sports · PS5": "رياضة · PS5",
+      "Rematch": "ريماتش",
+      "Fast-paced football action built around competitive team play.": "مباريات كرة قدم سريعة تتمحور حول اللعب الجماعي التنافسي.",
+      "Primary — 1100 EGP": "أساسي — 1100 ج.م",
+      "Secondary — 600 EGP": "ثانوي — 600 ج.م",
+      "Racing · PS4 & PS5": "سباق · PS4 وPS5",
+      "The Crew Motorfest": "ذا كرو موتورفست",
+      "Race through a vibrant open-world festival of cars and culture.": "تسابق في مهرجان نابض بالحياة للسيارات والثقافة في عالم مفتوح.",
+      "Primary PS5 — 850 EGP": "أساسي PS5 — 850 ج.م",
+      "Primary PS4 — 600 EGP": "أساسي PS4 — 600 ج.م",
+      "Secondary PS4 & PS5 — 450 EGP": "ثانوي PS4 وPS5 — 450 ج.م",
+      "NBA 2K27": "إن بي إيه 2K27",
+      "Hit the court and build your basketball legacy.": "ادخل الملعب واصنع إرثك في كرة السلة.",
+      "Secondary — 1400 EGP": "ثانوي — 1400 ج.م",
+      "Adventure · PS4 & PS5": "مغامرة · PS4 وPS5",
+      "The Last of Us Remastered": "ذا لاست أوف أس ريماسترد",
+      "Experience a moving story of survival in a changed world.": "عش قصة مؤثرة عن البقاء في عالم متغير.",
+      "Primary PS5 — 400 EGP": "أساسي PS5 — 400 ج.م",
+      "Primary PS4 — 375 EGP": "أساسي PS4 — 375 ج.م",
+      "Secondary PS4 & PS5 — 325 EGP": "ثانوي PS4 وPS5 — 325 ج.م",
+      "Action · PS4 & PS5": "حركة · PS4 وPS5",
+      "God of War Ragnarök": "جود أوف وور راجناروك",
+      "Join Kratos and Atreus on a mythic journey across the realms.": "رافق كريتوس وأتريوس في رحلة أسطورية عبر العوالم.",
+      "Primary PS5 — 1100 EGP": "أساسي PS5 — 1100 ج.م",
+      "Primary PS4 — 900 EGP": "أساسي PS4 — 900 ج.م",
+      "Secondary PS4 & PS5 — 650 EGP": "ثانوي PS4 وPS5 — 650 ج.م",
+      "Horror · PS5": "رعب · PS5",
+      "Resident Evil Requiem": "ريزدنت إيفل ريكويم",
+      "Face a new survival horror story in the Resident Evil universe.": "واجه قصة رعب وبقاء جديدة في عالم ريزدنت إيفل.",
+      "Primary PS5 — 1900 EGP": "أساسي PS5 — 1900 ج.م",
+      "Secondary — 1500 EGP": "ثانوي — 1500 ج.م",
+      "Battlefield 6": "باتلفيلد 6",
+      "Fight across large-scale battlefields in a modern military shooter.": "قاتل في ساحات معارك واسعة ضمن لعبة تصويب عسكرية حديثة.",
+      "Primary PS5 — 1600 EGP": "أساسي PS5 — 1600 ج.م",
+      "Secondary — 1100 EGP": "ثانوي — 1100 ج.م",
+      "Ghost of Yōtei": "غوست أوف يوتي",
+      "Set out on a new samurai adventure through northern Japan.": "انطلق في مغامرة ساموراي جديدة عبر شمال اليابان.",
+      "The Last of Us Part II": "ذا لاست أوف أس الجزء الثاني",
+      "Continue an acclaimed story of loss, survival, and difficult choices.": "تابع قصة مشهورة عن الفقد والبقاء والقرارات الصعبة.",
+      "Primary PS5 — 900 EGP": "أساسي PS5 — 900 ج.م",
+      "Primary PS4 — 550 EGP": "أساسي PS4 — 550 ج.م",
+      "Open world · PS4 & PS5": "عالم مفتوح · PS4 وPS5",
+      "Grand Theft Auto V": "جراند ثفت أوتو 5",
+      "Explore Los Santos and follow three intertwined criminal stories.": "استكشف لوس سانتوس وتابع ثلاث قصص جريمة متشابكة.",
+      "Primary PS4 — 325 EGP": "أساسي PS4 — 325 ج.م",
+      "Secondary PS4 & PS5 — 225 EGP": "ثانوي PS4 وPS5 — 225 ج.م",
+      "Shooter · PS4 & PS5": "تصويب · PS4 وPS5",
+      "Battlefield 2042": "باتلفيلد 2042",
+      "Deploy into a near-future battlefield with all-out multiplayer combat.": "انضم إلى ساحة معركة مستقبلية وقتال جماعي شامل.",
+      "Secondary — 230 EGP": "ثانوي — 230 ج.م",
+      "Fortnite · Add-ons": "فورتنايت · إضافات",
+      "Fortnite V-Bucks & Packs": "في-باكس وحزم فورتنايت",
+      "Choose from V-Bucks bundles, Crew, and starter packs.": "اختر من حزم في-باكس وكرو وحزم المبتدئين.",
+      "100 V-Bucks Gift — 120 EGP": "هدية 100 في-باكس — 120 ج.م",
+      "Crew Pack — 350 EGP": "حزمة كرو — 350 ج.م",
+      "Starter Pack — 350 EGP": "حزمة المبتدئين — 350 ج.م",
+      "800 V-Bucks — 400 EGP": "800 في-باكس — 400 ج.م",
+      "2,400 V-Bucks — 800 EGP": "2,400 في-باكس — 800 ج.م",
+      "4,500 V-Bucks — 1000 EGP": "4,500 في-باكس — 1000 ج.م",
+      "12,500 V-Bucks — 2300 EGP": "12,500 في-باكس — 2300 ج.م",
+      "Your cart": "سلة مشترياتك",
+      "Your cart is empty. Choose a product option to add it here.": "سلتك فارغة. اختر أحد خيارات المنتج لإضافته هنا.",
+      "Total": "الإجمالي",
+      "0 EGP": "0 ج.م",
+      "Buy cart via WhatsApp": "اطلب محتويات السلة عبر واتساب",
+      "Storm Store · Game on, your way.": "ستورم ستور · العب بطريقتك.",
+      "No products found. Try another search.": "لم نعثر على منتجات. جرّب بحثًا آخر.",
+      "Choose an option first.": "اختر أحد الخيارات أولًا.",
+      "Add to cart": "أضف إلى السلة",
+      "Added ✓": "تمت الإضافة ✓",
+      "Buy now": "اشترِ الآن",
+      "Order ready ✓": "طلبك جاهز ✓",
+      "Remove": "إزالة",
+      "Primary": "أساسي",
+      "Secondary": "ثانوي",
+      "Full": "كامل",
+      "Primary PS5": "أساسي PS5",
+      "Primary PS4": "أساسي PS4",
+      "Secondary PS4 & PS5": "ثانوي PS4 وPS5",
+      "Extra · 1 month · Full": "إكسترا · شهر واحد · كامل",
+      "Extra · 1 month · Primary 5": "إكسترا · شهر واحد · أساسي PS5",
+      "Extra · 1 month · Primary 4": "إكسترا · شهر واحد · أساسي PS4",
+      "Extra · 1 month · Secondary": "إكسترا · شهر واحد · ثانوي",
+      "Extra · 3 months · Full": "إكسترا · 3 أشهر · كامل",
+      "Extra · 3 months · Primary 5": "إكسترا · 3 أشهر · أساسي PS5",
+      "Extra · 3 months · Primary 4": "إكسترا · 3 أشهر · أساسي PS4",
+      "Extra · 3 months · Secondary": "إكسترا · 3 أشهر · ثانوي",
+      "Extra · 12 months · Full": "إكسترا · 12 شهرًا · كامل",
+      "Extra · 12 months · Primary 5": "إكسترا · 12 شهرًا · أساسي PS5",
+      "Extra · 12 months · Primary 4": "إكسترا · 12 شهرًا · أساسي PS4",
+      "Extra · 12 months · Secondary": "إكسترا · 12 شهرًا · ثانوي",
+      "Essential · 1 month · Full": "إسينشال · شهر واحد · كامل",
+      "Essential · 1 month · Primary 5": "إسينشال · شهر واحد · أساسي PS5",
+      "Essential · 1 month · Primary 4": "إسينشال · شهر واحد · أساسي PS4",
+      "Essential · 1 month · Secondary": "إسينشال · شهر واحد · ثانوي",
+      "Essential · 3 months · Full": "إسينشال · 3 أشهر · كامل",
+      "Essential · 3 months · Primary 5": "إسينشال · 3 أشهر · أساسي PS5",
+      "Essential · 3 months · Primary 4": "إسينشال · 3 أشهر · أساسي PS4",
+      "Essential · 3 months · Secondary": "إسينشال · 3 أشهر · ثانوي",
+      "Essential · 12 months · Full": "إسينشال · 12 شهرًا · كامل",
+      "Essential · 12 months · Primary 5": "إسينشال · 12 شهرًا · أساسي PS5",
+      "Essential · 12 months · Primary 4": "إسينشال · 12 شهرًا · أساسي PS4",
+      "Essential · 12 months · Secondary": "إسينشال · 12 شهرًا · ثانوي",
+      "Ultimate Prim5": "ألتيميت أساسي PS5",
+      "Ultimate Secondary": "ألتيميت ثانوي",
+      "Standard Prim5": "ستاندرد أساسي PS5",
+      "Standard Secondary": "ستاندرد ثانوي",
+      "Primary 5": "أساسي PS5",
+      "Primary 4": "أساسي PS4",
+      "Hello, I'd like to buy these items:": "مرحبًا، أود شراء المنتجات التالية:",
+      "Go to cart, 0 items": "الانتقال إلى السلة، 0 منتجات",
+      "Main navigation": "التنقل الرئيسي",
+      "Shopping information": "معلومات التسوق",
+      "Available product types": "أنواع المنتجات المتاحة",
+      "Filter products by category": "تصفية المنتجات حسب الفئة",
+      "Storm Store home": "الصفحة الرئيسية لستورم ستور",
+      "Switch language to Arabic": "التبديل إلى العربية",
+      "Switch language to English": "التبديل إلى الإنجليزية"
+    };
+    const languageToggle = document.getElementById("language-toggle");
     const search = document.getElementById("search");
     const products = Array.from(document.querySelectorAll(".card"));
     const cartCount = document.getElementById("cart-count");
@@ -790,7 +1032,59 @@
     const storeWhatsAppNumber = "201030455490";
     const cart = [];
     const categoryFilters = Array.from(document.querySelectorAll(".category-filter"));
+    const sourceText = new Map();
+    const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return node.parentElement.closest("script, style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let textNode = textWalker.nextNode();
+    while (textNode) {
+      sourceText.set(textNode, textNode.nodeValue);
+      textNode = textWalker.nextNode();
+    }
+    let currentLanguage = localStorage.getItem("storm-store-language") === "ar" ? "ar" : "en";
     let activeCategory = "all";
+
+    function translate(text) {
+      return currentLanguage === "ar" ? arabicTranslations[text] || text : text;
+    }
+
+    function formatPrice(price) {
+      return `${price} ${currentLanguage === "ar" ? "ج.م" : "EGP"}`;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+      document.title = translate("Storm Store — Level up your next game");
+      sourceText.forEach((original, node) => {
+        const text = original.trim();
+        node.nodeValue = text ? original.replace(text, translate(text)) : original;
+      });
+      languageToggle.textContent = currentLanguage === "ar" ? "English" : "العربية";
+      languageToggle.setAttribute("aria-label", translate(
+        currentLanguage === "ar" ? "Switch language to English" : "Switch language to Arabic"
+      ));
+      document.querySelector(".main-nav").setAttribute("aria-label", translate("Main navigation"));
+      document.querySelector(".hero-aside").setAttribute("aria-label", translate("Shopping information"));
+      document.querySelector(".payment-tags").setAttribute("aria-label", translate("Available product types"));
+      document.querySelector(".category-bar").setAttribute("aria-label", translate("Filter products by category"));
+      document.querySelector(".brand").setAttribute("aria-label", translate("Storm Store home"));
+      document.querySelectorAll(".art-image").forEach((image) => {
+        if (!image.dataset.englishAlt) image.dataset.englishAlt = image.alt;
+        image.alt = currentLanguage === "ar"
+          ? `${translate(image.closest(".card").dataset.name)} - صورة توضيحية`
+          : image.dataset.englishAlt;
+      });
+      search.placeholder = translate("Search games and memberships...");
+      search.setAttribute("aria-label", translate("Search products"));
+      document.querySelectorAll(".selection-error").forEach((error) => {
+        error.textContent = translate("Choose an option first.");
+      });
+      renderCart();
+      filterProducts();
+    }
 
     document.querySelectorAll(".art-image").forEach((image) => {
       const markLoaded = () => image.closest(".art").classList.add("has-image");
@@ -811,7 +1105,8 @@
       let visibleProducts = 0;
 
       products.forEach((product) => {
-        const matchesName = product.dataset.name.toLowerCase().includes(query);
+        const matchesName = product.dataset.name.toLowerCase().includes(query)
+          || product.querySelector("h3").textContent.toLowerCase().includes(query);
         const matchesCategory = activeCategory === "all" || product.dataset.category === activeCategory;
         const matches = matchesName && matchesCategory;
         product.hidden = !matches;
@@ -819,11 +1114,13 @@
       });
 
       let emptyMessage = document.querySelector(".empty");
-      if (visibleProducts === 0 && !emptyMessage) {
-        emptyMessage = document.createElement("p");
-        emptyMessage.className = "empty";
-        emptyMessage.textContent = "No products found. Try another search.";
-        document.getElementById("product-grid").appendChild(emptyMessage);
+      if (visibleProducts === 0) {
+        if (!emptyMessage) {
+          emptyMessage = document.createElement("p");
+          emptyMessage.className = "empty";
+          document.getElementById("product-grid").appendChild(emptyMessage);
+        }
+        emptyMessage.textContent = translate("No products found. Try another search.");
       } else if (visibleProducts > 0 && emptyMessage) {
         emptyMessage.remove();
       }
@@ -856,11 +1153,13 @@
       const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
       const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
       cartCount.textContent = itemCount;
-      cartLink.setAttribute("aria-label", `Go to cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
+      cartLink.setAttribute("aria-label", currentLanguage === "ar"
+        ? `الانتقال إلى السلة، ${itemCount} منتجات`
+        : `Go to cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`);
       cartEmpty.hidden = cart.length > 0;
       cartTotal.hidden = cart.length === 0;
       cartBuyButton.hidden = cart.length === 0;
-      cartTotalValue.textContent = `${total} EGP`;
+      cartTotalValue.textContent = formatPrice(total);
 
       cart.forEach((item, index) => {
         const row = document.createElement("li");
@@ -868,19 +1167,21 @@
         const info = document.createElement("div");
         info.className = "cart-item-info";
         const name = document.createElement("strong");
-        name.textContent = `${item.name} × ${item.quantity}`;
+        name.textContent = `${translate(item.name)} × ${item.quantity}`;
         const variant = document.createElement("span");
-        variant.textContent = item.variant;
+        variant.textContent = translate(item.variant);
         const side = document.createElement("div");
         side.className = "cart-item-side";
         const price = document.createElement("strong");
         price.className = "cart-item-price";
-        price.textContent = `${item.price * item.quantity} EGP`;
+        price.textContent = formatPrice(item.price * item.quantity);
         const remove = document.createElement("button");
         remove.className = "remove-item";
         remove.type = "button";
-        remove.textContent = "Remove";
-        remove.setAttribute("aria-label", `Remove ${item.name} ${item.variant} from cart`);
+        remove.textContent = translate("Remove");
+        remove.setAttribute("aria-label", currentLanguage === "ar"
+          ? `إزالة ${translate(item.name)} ${translate(item.variant)} من السلة`
+          : `Remove ${item.name} ${item.variant} from cart`);
         remove.addEventListener("click", () => {
           cart.splice(index, 1);
           renderCart();
@@ -907,7 +1208,7 @@
           error = document.createElement("p");
           error.className = "selection-error";
           error.setAttribute("role", "alert");
-          error.textContent = "Choose an option first.";
+          error.textContent = translate("Choose an option first.");
           card.querySelector(".variant-picker").append(error);
         }
         select.focus();
@@ -916,7 +1217,7 @@
 
       return {
         name: card.dataset.name,
-        variant: selectedOption.textContent.split(" — ")[0],
+        variant: sourceText.get(selectedOption.firstChild).trim().split(" — ")[0],
         price: Number(select.value)
       };
     }
@@ -940,8 +1241,8 @@
         const item = getSelectedItem(button);
         if (!item) return;
         addToCart(item);
-        button.textContent = "Added ✓";
-        window.setTimeout(() => { button.textContent = "Add to cart"; }, 1100);
+        button.textContent = translate("Added ✓");
+        window.setTimeout(() => { button.textContent = translate("Add to cart"); }, 1100);
       });
     });
 
@@ -949,20 +1250,33 @@
       button.addEventListener("click", () => {
         const item = getSelectedItem(button);
         if (!item) return;
-        openWhatsAppOrder(`Hello, I'd like to buy ${item.name} - ${item.variant} (${item.price} EGP).`);
-        button.textContent = "Order ready ✓";
-        window.setTimeout(() => { button.textContent = "Buy now"; }, 1100);
+        openWhatsAppOrder(currentLanguage === "ar"
+          ? `مرحبًا، أود شراء ${translate(item.name)} - ${translate(item.variant)} (${formatPrice(item.price)}).`
+          : `Hello, I'd like to buy ${item.name} - ${item.variant} (${formatPrice(item.price)}).`);
+        button.textContent = translate("Order ready ✓");
+        window.setTimeout(() => { button.textContent = translate("Buy now"); }, 1100);
       });
     });
 
     cartBuyButton.addEventListener("click", () => {
       if (cart.length === 0) return;
       const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      const lines = cart.map((item) => `- ${item.name} (${item.variant}) x ${item.quantity}: ${item.price * item.quantity} EGP`);
-      openWhatsAppOrder(["Hello, I'd like to buy these items:", ...lines, `Total: ${total} EGP`].join("\n"));
+      const lines = cart.map((item) => currentLanguage === "ar"
+        ? `- ${translate(item.name)} (${translate(item.variant)}) × ${item.quantity}: ${formatPrice(item.price * item.quantity)}`
+        : `- ${item.name} (${item.variant}) x ${item.quantity}: ${formatPrice(item.price * item.quantity)}`);
+      const message = currentLanguage === "ar"
+        ? ["مرحبًا، أود شراء المنتجات التالية:", ...lines, `الإجمالي: ${formatPrice(total)}`].join("\n")
+        : ["Hello, I'd like to buy these items:", ...lines, `Total: ${formatPrice(total)}`].join("\n");
+      openWhatsAppOrder(message);
     });
 
-    renderCart();
+    languageToggle.addEventListener("click", () => {
+      currentLanguage = currentLanguage === "en" ? "ar" : "en";
+      localStorage.setItem("storm-store-language", currentLanguage);
+      applyLanguage();
+    });
+
+    applyLanguage();
   </script>
 </body>
 </html>
